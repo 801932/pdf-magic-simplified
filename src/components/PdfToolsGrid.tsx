@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,7 +5,7 @@ import {
   FileText, Images, Split, Merge, Scan, Zap, FileArchive,
   Pencil, RotateCw, ListOrdered, Stamp, Lock, UnlockKeyhole, Shield,
   Signature, Eraser, GitCompare, FileSpreadsheet, Presentation, FileImage,
-  Code, ListVideo, Wrench, Search, FileArrowUp, FileArrowDown, Eye
+  Code, ListVideo, Wrench, Search, CircleArrowUp, CircleArrowDown
 } from "lucide-react";
 
 interface PdfTool {
@@ -79,7 +78,7 @@ const pdfTools: PdfTool[] = [
     id: "jpg-to-pdf",
     title: "JPG to PDF",
     description: "Convert JPG images to PDF in seconds.",
-    icon: <FileArrowDown className="h-6 w-6" />,
+    icon: <CircleArrowDown className="h-6 w-6" />,
     category: "convert",
     path: "/convert"
   },
@@ -118,8 +117,8 @@ const pdfTools: PdfTool[] = [
   {
     id: "pdf-to-jpg",
     title: "PDF to JPG",
-    description: "Convert PDF pages to JPG images.",
-    icon: <FileArrowUp className="h-6 w-6" />,
+    description: "Convert each PDF page into a JPG or extract all images contained in a PDF.",
+    icon: <CircleArrowUp className="h-6 w-6" />,
     category: "convert",
     path: "/convert"
   },
