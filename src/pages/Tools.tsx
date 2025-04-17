@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,8 +11,8 @@ const Tools = () => {
 
   const tools = [
     {
-      title: "Merge PDF",
-      description: "Combine multiple PDFs into a single document",
+      title: "Merge Documents",
+      description: "Combine PDF, Word, Excel files into one document",
       icon: (
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
@@ -33,12 +32,12 @@ const Tools = () => {
           <line x1="12" y1="22.08" x2="12" y2="12" />
         </svg>
       ),
-      link: "/merge-pdf",
+      link: "/merge",
       category: "combine",
     },
     {
-      title: "Split PDF",
-      description: "Extract pages from your PDF",
+      title: "Split Documents",
+      description: "Extract pages from PDF, Word, Excel files",
       icon: (
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
@@ -54,12 +53,12 @@ const Tools = () => {
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
         </svg>
       ),
-      link: "/split-pdf",
+      link: "/split",
       category: "extract",
     },
     {
-      title: "Compress PDF",
-      description: "Reduce the size of your PDF files",
+      title: "Compress Files",
+      description: "Reduce size of PDF, Word, Excel, and image files",
       icon: (
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
@@ -76,12 +75,12 @@ const Tools = () => {
           <line x1="12" y1="15" x2="12" y2="3" />
         </svg>
       ),
-      link: "/compress-pdf",
+      link: "/compress",
       category: "optimize",
     },
     {
-      title: "Convert PDF",
-      description: "Turn your PDF into other formats",
+      title: "Convert Files",
+      description: "Convert between PDF, Word, Excel, and image formats",
       icon: (
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
@@ -96,12 +95,12 @@ const Tools = () => {
           <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
         </svg>
       ),
-      link: "/convert-pdf",
+      link: "/convert",
       category: "convert",
     },
     {
-      title: "Edit PDF",
-      description: "Make basic changes to your PDF",
+      title: "Edit Documents",
+      description: "Make changes to PDF, Word, Excel, and image files",
       icon: (
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
@@ -113,101 +112,10 @@ const Tools = () => {
           strokeLinejoin="round" 
           className="h-6 w-6"
         >
-          <line x1="4" y1="7" x2="20" y2="7" />
-          <line x1="10" y1="11" x2="10" y2="17" />
-          <line x1="14" y1="11" x2="14" y2="17" />
-          <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12" />
-          <path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+          <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
         </svg>
       ),
-      link: "/edit-pdf",
-      category: "edit",
-    },
-    {
-      title: "PDF to Word",
-      description: "Convert PDF to editable Word document",
-      icon: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="h-6 w-6"
-        >
-          <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
-          <path d="M14 3v5h5M8 13h8M8 17h8M8 9h1" />
-        </svg>
-      ),
-      link: "/pdf-to-word",
-      category: "convert",
-    },
-    {
-      title: "PDF to Excel",
-      description: "Convert PDF to Excel spreadsheet",
-      icon: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="h-6 w-6"
-        >
-          <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
-          <path d="M14 3v5h5M10 12v6M14 18v-6M8 12v6M16 12v6" />
-        </svg>
-      ),
-      link: "/pdf-to-excel",
-      category: "convert",
-    },
-    {
-      title: "PDF to JPG",
-      description: "Convert PDF pages to JPG images",
-      icon: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="h-6 w-6"
-        >
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-          <circle cx="8.5" cy="8.5" r="1.5" />
-          <path d="m21 15-5-5L5 21" />
-        </svg>
-      ),
-      link: "/pdf-to-jpg",
-      category: "convert",
-    },
-    {
-      title: "Add Page Numbers",
-      description: "Add page numbers to your PDF",
-      icon: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="h-6 w-6"
-        >
-          <path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4" />
-          <path d="M14 2v6h6" />
-          <path d="M2 15h10" />
-          <path d="M6 19l-4-4 4-4" />
-        </svg>
-      ),
-      link: "/add-page-numbers",
+      link: "/edit",
       category: "edit",
     },
   ];

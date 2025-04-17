@@ -13,7 +13,7 @@ interface FileUploaderProps {
 const FileUploader = ({ 
   onFilesSelected, 
   multiple = false, 
-  accept = ".pdf", 
+  accept = ".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg", 
   maxSize = 10 
 }: FileUploaderProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -44,13 +44,16 @@ const FileUploader = ({
   };
 
   const processFiles = (files: File[]) => {
-    // Filter valid files (PDF only by default)
+    // Filter valid files
     const validFiles = files.filter(file => {
       // Check file type
-      if (!file.name.toLowerCase().endsWith('.pdf')) {
+      const validExtensions = accept.split(',');
+      const fileExtension = '.' + file.name.split('.').pop()?.toLowerCase();
+      
+      if (!validExtensions.includes(fileExtension)) {
         toast({
           title: "Invalid file format",
-          description: `${file.name} is not a PDF file`,
+          description: `${file.name} is not a supported file type`,
           variant: "destructive"
         });
         return false;
@@ -126,8 +129,10 @@ const FileUploader = ({
           Browse Files
         </Button>
         <p className="text-xs text-gray-500">
-          PDF files only. Maximum size: {maxSize}MB
+          Supported formats: PDF, Word, Excel, Images
           {multiple ? " (Multiple files allowed)" : ""}
+          <br />
+          Maximum size: {maxSize}MB
         </p>
       </div>
     </div>
