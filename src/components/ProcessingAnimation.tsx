@@ -3,10 +3,11 @@ import { Progress } from "@/components/ui/progress";
 import { useState, useEffect } from "react";
 
 interface ProcessingAnimationProps {
+  text?: string;
   isComplete?: boolean;
 }
 
-const ProcessingAnimation = ({ isComplete = false }: ProcessingAnimationProps) => {
+const ProcessingAnimation = ({ text = "Processing your file...", isComplete = false }: ProcessingAnimationProps) => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -57,7 +58,7 @@ const ProcessingAnimation = ({ isComplete = false }: ProcessingAnimationProps) =
                 ></path>
               </svg>
             </div>
-            <h3 className="text-lg font-medium">Processing your file...</h3>
+            <h3 className="text-lg font-medium">{text}</h3>
             <div className="w-full max-w-md">
               <Progress value={progress} className="h-2" />
             </div>
