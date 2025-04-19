@@ -10,6 +10,7 @@ import Merge from "./pages/Merge";
 import Split from "./pages/Split";
 import Compress from "./pages/Compress";
 import Convert from "./pages/Convert";
+import ConvertPDF from "./pages/ConvertPDF";
 import Edit from "./pages/Edit";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
@@ -30,6 +31,7 @@ const App = () => {
             <Route path="/split" element={<Split />} />
             <Route path="/compress" element={<Compress />} />
             <Route path="/convert" element={<Convert />} />
+            <Route path="/convert/:format" element={<ConvertPDF />} />
             <Route path="/edit" element={<Edit />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />

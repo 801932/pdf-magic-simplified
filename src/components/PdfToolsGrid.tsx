@@ -4,8 +4,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import {
   FileText, Image, Split, Merge, Scan, Zap, FileArchive,
-  Pencil, RotateCw, ListOrdered, Stamp, Lock, UnlockKeyhole, Shield,
-  Signature, Eraser, GitCompare, FileSpreadsheet, Presentation, FileImage,
+  Pencil, RotateCw, ListOrdered, Stamp, Lock, UnlockKeyhole,
+  Signature, Eraser, GitCompare, FileSpreadsheet, Presentation,
   Code, ListVideo, Wrench, Search, CircleArrowUp, CircleArrowDown
 } from "lucide-react";
 
@@ -252,7 +252,7 @@ const PdfToolsGrid = () => {
                   <CardContent className="flex-grow">
                   </CardContent>
                   <CardFooter>
-                    <Link to={tool.path} className="w-full">
+                    <Link to={`/convert/${tool.id}`} className="w-full">
                       <Button className="w-full">Use Tool</Button>
                     </Link>
                   </CardFooter>
