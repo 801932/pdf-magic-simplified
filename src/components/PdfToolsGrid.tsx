@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   FileText, Scan, Split, Merge, FileArchive,
   Pencil, RotateCw, ListOrdered, Shield, Lock, UnlockKeyhole,
-  Signature, Trash2, Compress, Wrench, GitCompare
+  Signature, Trash2, Wrench, GitCompare, Zap
 } from "lucide-react";
 
 interface PdfTool {
@@ -205,7 +205,7 @@ const pdfTools: PdfTool[] = [
     id: "compress",
     title: "Compress PDF",
     description: "Reduce file size while optimizing for maximal PDF quality.",
-    icon: <Compress className="h-6 w-6" />,
+    icon: <Zap className="h-6 w-6" />,
     category: "other",
     path: "/compress"
   },
