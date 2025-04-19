@@ -1,12 +1,10 @@
-
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
-  FileText, Image, Split, Merge, Scan, Zap, FileArchive,
-  Pencil, RotateCw, ListOrdered, Stamp, Lock, UnlockKeyhole,
-  Signature, Eraser, GitCompare, FileSpreadsheet, Presentation,
-  Code, ListVideo, Wrench, Search, CircleArrowUp, CircleArrowDown
+  FileText, Scan, Split, Merge, FileArchive,
+  Pencil, RotateCw, ListOrdered, Shield, Lock, UnlockKeyhole,
+  Signature, Trash2, Compress, Wrench, GitCompare
 } from "lucide-react";
 
 interface PdfTool {
@@ -20,10 +18,106 @@ interface PdfTool {
 
 const pdfTools: PdfTool[] = [
   {
+    id: "scan-to-pdf",
+    title: "Scan to PDF",
+    description: "Capture document scans from your mobile device.",
+    icon: <Scan className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/scan-to-pdf"
+  },
+  {
+    id: "ocr",
+    title: "OCR PDF",
+    description: "Convert scanned PDF into searchable text.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/ocr"
+  },
+  {
+    id: "jpg-to-pdf",
+    title: "JPG to PDF",
+    description: "Convert JPG images to PDF in seconds.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/jpg-to-pdf"
+  },
+  {
+    id: "word-to-pdf",
+    title: "WORD to PDF",
+    description: "Convert DOC and DOCX files to PDF format.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/word-to-pdf"
+  },
+  {
+    id: "powerpoint-to-pdf",
+    title: "PowerPoint to PDF",
+    description: "Convert PPT and PPTX presentations to PDF.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/powerpoint-to-pdf"
+  },
+  {
+    id: "excel-to-pdf",
+    title: "Excel to PDF",
+    description: "Convert Excel spreadsheets to PDF format.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/excel-to-pdf"
+  },
+  {
+    id: "html-to-pdf",
+    title: "HTML to PDF",
+    description: "Convert web pages to PDF format.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/html-to-pdf"
+  },
+  {
+    id: "pdf-to-jpg",
+    title: "PDF to JPG",
+    description: "Convert each PDF page into a JPG or extract all images contained in a PDF.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/pdf-to-jpg"
+  },
+  {
+    id: "pdf-to-word",
+    title: "PDF to WORD",
+    description: "Convert PDF to editable WORD documents.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/pdf-to-word"
+  },
+  {
+    id: "pdf-to-powerpoint",
+    title: "PDF to PowerPoint",
+    description: "Convert PDF to PowerPoint presentations.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/pdf-to-powerpoint"
+  },
+  {
+    id: "pdf-to-excel",
+    title: "PDF to Excel",
+    description: "Convert PDF to Excel spreadsheets.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/pdf-to-excel"
+  },
+  {
+    id: "pdf-to-pdfa",
+    title: "PDF to PDF/A",
+    description: "Convert PDF to PDF/A format for long-term archiving.",
+    icon: <FileArchive className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/pdf-to-pdfa"
+  },
+  {
     id: "organize",
     title: "Organize PDF",
     description: "Sort pages of your PDF file however you like.",
-    icon: <ListVideo className="h-6 w-6" />,
+    icon: <FileText className="h-6 w-6" />,
     category: "organize",
     path: "/edit"
   },
@@ -42,118 +136,6 @@ const pdfTools: PdfTool[] = [
     icon: <Split className="h-6 w-6" />,
     category: "organize",
     path: "/split"
-  },
-  {
-    id: "scan",
-    title: "Scan to PDF",
-    description: "Capture document scans from your mobile device.",
-    icon: <Scan className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "compress",
-    title: "Compress PDF",
-    description: "Reduce file size while optimizing for maximal PDF quality.",
-    icon: <Zap className="h-6 w-6" />,
-    category: "other",
-    path: "/compress"
-  },
-  {
-    id: "repair",
-    title: "Repair PDF",
-    description: "Repair a damaged PDF and recover data from corrupt PDF.",
-    icon: <Wrench className="h-6 w-6" />,
-    category: "other",
-    path: "/edit"
-  },
-  {
-    id: "ocr",
-    title: "OCR PDF",
-    description: "Convert scanned PDF into searchable text.",
-    icon: <Search className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "jpg-to-pdf",
-    title: "JPG to PDF",
-    description: "Convert JPG images to PDF in seconds.",
-    icon: <CircleArrowDown className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "word-to-pdf",
-    title: "WORD to PDF",
-    description: "Convert DOC and DOCX files to PDF format.",
-    icon: <FileText className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "ppt-to-pdf",
-    title: "PowerPoint to PDF",
-    description: "Convert PPT and PPTX presentations to PDF.",
-    icon: <Presentation className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "excel-to-pdf",
-    title: "Excel to PDF",
-    description: "Convert Excel spreadsheets to PDF format.",
-    icon: <FileSpreadsheet className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "html-to-pdf",
-    title: "HTML to PDF",
-    description: "Convert web pages to PDF format.",
-    icon: <Code className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "pdf-to-jpg",
-    title: "PDF to JPG",
-    description: "Convert each PDF page into a JPG or extract all images contained in a PDF.",
-    icon: <CircleArrowUp className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "pdf-to-word",
-    title: "PDF to WORD",
-    description: "Convert PDF to editable WORD documents.",
-    icon: <FileText className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "pdf-to-ppt",
-    title: "PDF to PowerPoint",
-    description: "Convert PDF to PowerPoint presentations.",
-    icon: <Presentation className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "pdf-to-excel",
-    title: "PDF to Excel",
-    description: "Convert PDF to Excel spreadsheets.",
-    icon: <FileSpreadsheet className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
-  },
-  {
-    id: "pdf-to-pdfa",
-    title: "PDF to PDF/A",
-    description: "Convert PDF to PDF/A format for long-term archiving.",
-    icon: <FileArchive className="h-6 w-6" />,
-    category: "convert",
-    path: "/convert"
   },
   {
     id: "edit",
@@ -183,7 +165,7 @@ const pdfTools: PdfTool[] = [
     id: "watermark",
     title: "Add Watermark",
     description: "Add text or image watermarks to your PDF.",
-    icon: <Stamp className="h-6 w-6" />,
+    icon: <Shield className="h-6 w-6" />,
     category: "edit",
     path: "/edit"
   },
@@ -215,8 +197,24 @@ const pdfTools: PdfTool[] = [
     id: "redact",
     title: "Redact PDF",
     description: "Permanently remove sensitive information from PDF.",
-    icon: <Eraser className="h-6 w-6" />,
+    icon: <Trash2 className="h-6 w-6" />,
     category: "security",
+    path: "/edit"
+  },
+  {
+    id: "compress",
+    title: "Compress PDF",
+    description: "Reduce file size while optimizing for maximal PDF quality.",
+    icon: <Compress className="h-6 w-6" />,
+    category: "other",
+    path: "/compress"
+  },
+  {
+    id: "repair",
+    title: "Repair PDF",
+    description: "Repair a damaged PDF and recover data from corrupt PDF.",
+    icon: <Wrench className="h-6 w-6" />,
+    category: "other",
     path: "/edit"
   },
   {
@@ -252,7 +250,7 @@ const PdfToolsGrid = () => {
                   <CardContent className="flex-grow">
                   </CardContent>
                   <CardFooter>
-                    <Link to={`/convert/${tool.id}`} className="w-full">
+                    <Link to={tool.path} className="w-full">
                       <Button className="w-full">Use Tool</Button>
                     </Link>
                   </CardFooter>

@@ -8,6 +8,14 @@ import FileUploader from "@/components/FileUploader";
 import FileList from "@/components/FileList";
 import ProcessingAnimation from "@/components/ProcessingAnimation";
 import { simulateFileProcessing } from "@/lib/utils";
+import { useParams } from "react-router-dom";
+import NotFound from "./NotFound";
+import {
+  FileText, Image, Split, Merge, Scan, Zap, FileArchive,
+  Pencil, RotateCw, ListOrdered, Stamp, Lock, UnlockKeyhole, Shield,
+  Signature, Eraser, GitCompare, FileSpreadsheet, Presentation, FileImage,
+  Code, ListVideo, Wrench, Search, CircleArrowUp, CircleArrowDown
+} from "lucide-react";
 
 type ConversionFormat = "word" | "excel" | "powerpoint" | "jpg" | "png" | "text";
 
@@ -18,9 +26,229 @@ interface FormatOption {
   extension: string;
 }
 
+interface PdfTool {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  category: "organize" | "convert" | "edit" | "security" | "other";
+  path: string;
+}
+
+const pdfTools: PdfTool[] = [
+  {
+    id: "scan-to-pdf",
+    title: "Scan to PDF",
+    description: "Capture document scans from your mobile device.",
+    icon: <Scan className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/scan-to-pdf"
+  },
+  {
+    id: "ocr",
+    title: "OCR PDF",
+    description: "Convert scanned PDF into searchable text.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/ocr"
+  },
+  {
+    id: "jpg-to-pdf",
+    title: "JPG to PDF",
+    description: "Convert JPG images to PDF in seconds.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/jpg-to-pdf"
+  },
+  {
+    id: "word-to-pdf",
+    title: "WORD to PDF",
+    description: "Convert DOC and DOCX files to PDF format.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/word-to-pdf"
+  },
+  {
+    id: "powerpoint-to-pdf",
+    title: "PowerPoint to PDF",
+    description: "Convert PPT and PPTX presentations to PDF.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/powerpoint-to-pdf"
+  },
+  {
+    id: "excel-to-pdf",
+    title: "Excel to PDF",
+    description: "Convert Excel spreadsheets to PDF format.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/excel-to-pdf"
+  },
+  {
+    id: "html-to-pdf",
+    title: "HTML to PDF",
+    description: "Convert web pages to PDF format.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/html-to-pdf"
+  },
+  {
+    id: "pdf-to-jpg",
+    title: "PDF to JPG",
+    description: "Convert each PDF page into a JPG or extract all images contained in a PDF.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/pdf-to-jpg"
+  },
+  {
+    id: "pdf-to-word",
+    title: "PDF to WORD",
+    description: "Convert PDF to editable WORD documents.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/pdf-to-word"
+  },
+  {
+    id: "pdf-to-powerpoint",
+    title: "PDF to PowerPoint",
+    description: "Convert PDF to PowerPoint presentations.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/pdf-to-powerpoint"
+  },
+  {
+    id: "pdf-to-excel",
+    title: "PDF to Excel",
+    description: "Convert PDF to Excel spreadsheets.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/pdf-to-excel"
+  },
+  {
+    id: "pdf-to-pdfa",
+    title: "PDF to PDF/A",
+    description: "Convert PDF to PDF/A format for long-term archiving.",
+    icon: <FileArchive className="h-6 w-6" />,
+    category: "convert",
+    path: "/convert/pdf-to-pdfa"
+  },
+  {
+    id: "organize",
+    title: "Organize PDF",
+    description: "Sort pages of your PDF file however you like.",
+    icon: <FileText className="h-6 w-6" />,
+    category: "organize",
+    path: "/edit"
+  },
+  {
+    id: "merge",
+    title: "Merge PDF",
+    description: "Combine PDFs in the order you want with the easiest PDF merger available.",
+    icon: <Merge className="h-6 w-6" />,
+    category: "organize",
+    path: "/merge"
+  },
+  {
+    id: "split",
+    title: "Split PDF",
+    description: "Separate one page or a whole set for easy conversion into independent PDF files.",
+    icon: <Split className="h-6 w-6" />,
+    category: "organize",
+    path: "/split"
+  },
+  {
+    id: "edit",
+    title: "Edit PDF",
+    description: "Add or edit text, images, and shapes in your PDF.",
+    icon: <Pencil className="h-6 w-6" />,
+    category: "edit",
+    path: "/edit"
+  },
+  {
+    id: "rotate",
+    title: "Rotate PDF",
+    description: "Rotate PDF pages to the correct orientation.",
+    icon: <RotateCw className="h-6 w-6" />,
+    category: "edit",
+    path: "/edit"
+  },
+  {
+    id: "add-numbers",
+    title: "Add Page Numbers",
+    description: "Add custom page numbers to your PDF.",
+    icon: <ListOrdered className="h-6 w-6" />,
+    category: "edit",
+    path: "/edit"
+  },
+  {
+    id: "watermark",
+    title: "Add Watermark",
+    description: "Add text or image watermarks to your PDF.",
+    icon: <Shield className="h-6 w-6" />,
+    category: "edit",
+    path: "/edit"
+  },
+  {
+    id: "unlock",
+    title: "Unlock PDF",
+    description: "Remove password protection from PDF files.",
+    icon: <UnlockKeyhole className="h-6 w-6" />,
+    category: "security",
+    path: "/edit"
+  },
+  {
+    id: "protect",
+    title: "Protect PDF",
+    description: "Add password protection to your PDF.",
+    icon: <Lock className="h-6 w-6" />,
+    category: "security",
+    path: "/edit"
+  },
+  {
+    id: "sign",
+    title: "Sign PDF",
+    description: "Add digital signatures to your PDF.",
+    icon: <Signature className="h-6 w-6" />,
+    category: "security",
+    path: "/edit"
+  },
+  {
+    id: "redact",
+    title: "Redact PDF",
+    description: "Permanently remove sensitive information from PDF.",
+    icon: <Eraser className="h-6 w-6" />,
+    category: "security",
+    path: "/edit"
+  },
+  {
+    id: "compress",
+    title: "Compress PDF",
+    description: "Reduce file size while optimizing for maximal PDF quality.",
+    icon: <Zap className="h-6 w-6" />,
+    category: "other",
+    path: "/compress"
+  },
+  {
+    id: "repair",
+    title: "Repair PDF",
+    description: "Repair a damaged PDF and recover data from corrupt PDF.",
+    icon: <Wrench className="h-6 w-6" />,
+    category: "other",
+    path: "/edit"
+  },
+  {
+    id: "compare",
+    title: "Compare PDF",
+    description: "Compare two PDF files side by side.",
+    icon: <GitCompare className="h-6 w-6" />,
+    category: "other",
+    path: "/edit"
+  },
+];
+
 const ConvertPDF = () => {
+  const { toolId } = useParams();
   const [files, setFiles] = useState<File[]>([]);
-  const [conversionFormat, setConversionFormat] = useState<ConversionFormat>("word");
   const [isProcessing, setIsProcessing] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
   const [resultFile, setResultFile] = useState<{
@@ -29,131 +257,11 @@ const ConvertPDF = () => {
     url: string;
   } | null>(null);
 
-  const formatOptions: FormatOption[] = [
-    {
-      value: "word",
-      label: "Word",
-      extension: ".docx",
-      icon: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="h-5 w-5"
-        >
-          <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
-          <path d="M14 3v5h5M8 13h8M8 17h8M8 9h1" />
-        </svg>
-      ),
-    },
-    {
-      value: "excel",
-      label: "Excel",
-      extension: ".xlsx",
-      icon: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="h-5 w-5"
-        >
-          <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
-          <path d="M14 3v5h5M10 12v6M14 18v-6M8 12v6M16 12v6" />
-        </svg>
-      ),
-    },
-    {
-      value: "powerpoint",
-      label: "PowerPoint",
-      extension: ".pptx",
-      icon: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="h-5 w-5"
-        >
-          <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
-          <circle cx="10" cy="13" r="2" />
-          <path d="M10 15v3M14 13h3" />
-        </svg>
-      ),
-    },
-    {
-      value: "jpg",
-      label: "JPG Image",
-      extension: ".jpg",
-      icon: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="h-5 w-5"
-        >
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-          <circle cx="8.5" cy="8.5" r="1.5" />
-          <path d="m21 15-5-5L5 21" />
-        </svg>
-      ),
-    },
-    {
-      value: "png",
-      label: "PNG Image",
-      extension: ".png",
-      icon: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="h-5 w-5"
-        >
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-          <circle cx="8.5" cy="8.5" r="1.5" />
-          <path d="m21 15-5-5L5 21" />
-        </svg>
-      ),
-    },
-    {
-      value: "text",
-      label: "Text",
-      extension: ".txt",
-      icon: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="h-5 w-5"
-        >
-          <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
-          <path d="M14 2v6h6M8 13h8M8 17h8M8 9h8" />
-        </svg>
-      ),
-    },
-  ];
+  const tool = pdfTools.find(t => t.id === toolId);
+
+  if (!tool) {
+    return <NotFound />;
+  }
 
   const handleFilesSelected = (selectedFiles: File[]) => {
     // Only keep the most recent file for conversion
@@ -177,20 +285,11 @@ const ConvertPDF = () => {
       setIsProcessing(false);
       
       if (result.success && result.data) {
-        // Format the filename with the correct extension
-        const format = formatOptions.find(opt => opt.value === conversionFormat);
-        const baseName = files[0].name.replace(/\.pdf$/i, '');
-        const newFileName = `${baseName}${format?.extension}`;
-        
         setIsComplete(true);
-        setResultFile({
-          ...result.data,
-          fileName: newFileName,
-        });
-        
+        setResultFile(result.data);
         toast({
           title: "Success!",
-          description: `Your PDF has been converted to ${format?.label} successfully`,
+          description: "Your PDF has been converted successfully",
         });
       } else {
         toast({
@@ -199,7 +298,7 @@ const ConvertPDF = () => {
           variant: "destructive",
         });
       }
-    }, 3500);
+    }, 3000);
   };
 
   const handleReset = () => {
@@ -208,9 +307,6 @@ const ConvertPDF = () => {
     setResultFile(null);
   };
 
-  // Find the current format
-  const currentFormat = formatOptions.find(opt => opt.value === conversionFormat);
-
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -218,37 +314,12 @@ const ConvertPDF = () => {
       <main className="flex-grow py-12">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold mb-4">Convert PDF to {currentFormat?.label}</h1>
-            <p className="text-gray-600">
-              Turn your PDF into other file formats for easy editing.
-            </p>
+            <h1 className="text-3xl font-bold mb-4">{tool.title}</h1>
+            <p className="text-gray-600">{tool.description}</p>
           </div>
 
           {!isProcessing && !isComplete ? (
             <>
-              <Tabs 
-                defaultValue="word" 
-                value={conversionFormat}
-                onValueChange={(value) => setConversionFormat(value as ConversionFormat)}
-                className="mb-8"
-              >
-                <TabsList className="grid grid-cols-3 md:grid-cols-6 w-full">
-                  {formatOptions.map((format) => (
-                    <TabsTrigger key={format.value} value={format.value} className="flex items-center gap-2">
-                      {format.icon}
-                      <span className="hidden md:inline">{format.label}</span>
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-                {formatOptions.map((format) => (
-                  <TabsContent key={format.value} value={format.value}>
-                    <div className="text-sm text-gray-500 mb-4">
-                      <p>Convert your PDF to {format.label} format ({format.extension}).</p>
-                    </div>
-                  </TabsContent>
-                ))}
-              </Tabs>
-
               <FileUploader 
                 onFilesSelected={handleFilesSelected}
                 multiple={false}
@@ -266,7 +337,7 @@ const ConvertPDF = () => {
                     className="bg-primary hover:bg-primary/90 text-white"
                     size="lg"
                   >
-                    Convert to {currentFormat?.label}
+                    Process PDF
                   </Button>
                 </div>
               )}
@@ -279,15 +350,28 @@ const ConvertPDF = () => {
               
               {resultFile && (
                 <div className="mt-8 p-6 border rounded-lg bg-gray-50">
-                  <h3 className="text-xl font-medium mb-4">Your {currentFormat?.label} file is ready!</h3>
+                  <h3 className="text-xl font-medium mb-4">Your converted PDF is ready!</h3>
                   
                   <div className="flex items-center justify-center space-x-2 mb-6">
-                    {currentFormat?.icon}
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      className="h-8 w-8 text-pdf" 
+                      fill="none" 
+                      viewBox="0 0 24 24" 
+                      stroke="currentColor"
+                    >
+                      <path 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round" 
+                        strokeWidth={2} 
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" 
+                      />
+                    </svg>
                     <span className="text-lg font-medium">{resultFile.fileName}</span>
                   </div>
                   
                   <Button className="bg-primary hover:bg-primary/90 mr-4">
-                    Download {currentFormat?.label}
+                    Download PDF
                   </Button>
                   
                   <Button 
